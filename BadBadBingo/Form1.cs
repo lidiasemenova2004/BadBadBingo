@@ -12,7 +12,8 @@ namespace BadBadBingo
 {
     public partial class Form1 : Form
     {
-        string[] ways = { "../../../EngBad.txt", "../../../RusBad.txt", "../../../Chapter.txt" };
+        string[] ways = { "../../../EngBad.txt", "../../../RusBad.txt",
+                            "../../../Status.txt", "../../../Chapter.txt" };
         BingoBook book;
         List<Label> bingoLabel;
         public Form1()
@@ -52,14 +53,24 @@ namespace BadBadBingo
             listBox1.Items.AddRange(book.GetChaperList());
         }
 
+        private void EndFic_Click(object sender, EventArgs e)
+        {
+            Label clickedLabel = (Label)sender;
+            clickedLabel.BackColor = Color.LightSteelBlue;
+            book.UsePromt(clickedLabel.Text);
+        }
+
         private void SaveNotNewBingo_Click(object sender, EventArgs e)
         {
-
+            // кнопка для сохранения изменения статуса готовности подсказок в бинго
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             ClearBingo();
+            //нужно добавить обработку отображения готовности подсказки
+            //возможно сделать отдельный статус для русской версии и английской,
+            //чтобы было понятно, что необходимо доделать
             RusBingo(book.GetRusBingo(listBox1.SelectedIndex+1));
             EngBingo(book.GetEngBingo(listBox1.SelectedIndex+1));
         }
@@ -80,7 +91,10 @@ namespace BadBadBingo
         private void ClearBingo()
         {
             foreach (Label label in bingoLabel)
+            {
                 label.Text = "";
+                label.BackColor = Color.LightBlue;
+            }
         }
     }
 }

@@ -10,20 +10,27 @@ namespace BadBadBingo
     {
         string engVer;
         string rusVer;
+        string status;
         int chapter;
-        public BadThing(string eng, string rus, string chapt)
+        public BadThing(string eng, string rus, string stat, string chapt)
         {
             engVer = eng;
             rusVer = rus;
+            status = stat;
             chapter = Convert.ToInt16(chapt);
         }
 
         public string GetEng() { return engVer; }
         public string GetRus() { return rusVer; }
+        public string GetStatus() { return status; }
         public int GetChapter() { return chapter; }
         public void ChangeChapter(int chapter)
         {
             this.chapter = chapter;
+        }
+        public void ChangeStatus()
+        {
+            status = "used";
         }
     }
 }

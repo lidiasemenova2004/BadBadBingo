@@ -22,10 +22,11 @@ namespace BadBadBingo
         { 
             string[] engs = File.ReadAllLines(ways[0]);
             string[] russ = File.ReadAllLines(ways[1]);
-            string[] chapts = File.ReadAllLines(ways[2]);
+            string[] stats = File.ReadAllLines(ways[2]);
+            string[] chapts = File.ReadAllLines(ways[3]);
             for(int i = 0; i<engs.Length;i++)
             {
-                things.Add(new BadThing(engs[i], russ[i], chapts[i]));
+                things.Add(new BadThing(engs[i], russ[i], stats[i], chapts[i]));
             }
         }
         public void GetBingoCount()
@@ -110,7 +111,6 @@ namespace BadBadBingo
                 }
             }
         }
-        public void RecordFile() { }
         public string[] GetChaperList()
         {
             List<string> chapt = new List<string>();
@@ -135,6 +135,22 @@ namespace BadBadBingo
             List<int> term = list.ToList();
             term.Sort();
             return list.ToArray();
+        }
+        public void UsePromt(string promt)
+        {
+            foreach(BadThing thing in things)
+            {
+                if (((thing.GetRus() == promt) || (thing.GetEng() == promt)) 
+                    & (thing.GetStatus() == "wait"))
+                {
+                    thing.ChangeStatus();
+                    break;
+                }
+            }
+        }
+        public void RecordFile()
+        {
+
         }
     }
 }
