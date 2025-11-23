@@ -12,17 +12,32 @@ namespace BadBadBingo
 {
     public partial class Form1 : Form
     {
-        string[] ways = { "../../../RusBad.txt", "../../../EngBad.txt", "../../../Chapter.txt" };
+        string[] ways = { "../../../EngBad.txt", "../../../RusBad.txt", "../../../Chapter.txt" };
         BingoBook book;
+        List<Label> bingoLabel;
         public Form1()
         {
             InitializeComponent();
             book = new BingoBook(ways);
             listBox1.Items.AddRange(book.GetChaperList());
+            bingoLabel = new List<Label>()
+            {
+                label1 , label2 , label3 , label4 ,
+                label5 , label6 , label7 , label8 ,
+                label9 , label10 , label11 , label12 ,
+                label13 , label14 , label15 , label16 ,
+
+                label17 , label18 , label19 , label20 ,
+                label21 , label22 , label23 , label24 ,
+                label25 , label26 , label27 , label28 ,
+                label29 , label30 , label31 , label32 
+            };
+            
         }
 
         private void GenericBingo_Click(object sender, EventArgs e)
         {
+            ClearBingo();
             book.GetBingoCount();
             RusBingo(book.GetRusBingo());
             EngBingo(book.GetEngBingo());
@@ -44,46 +59,28 @@ namespace BadBadBingo
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            RusBingo(book.GetRusBingo(listBox1.SelectedIndex));
-            EngBingo(book.GetEngBingo(listBox1.SelectedIndex));
+            ClearBingo();
+            RusBingo(book.GetRusBingo(listBox1.SelectedIndex+1));
+            EngBingo(book.GetEngBingo(listBox1.SelectedIndex+1));
         }
-        private void RusBingo(string[] bingo)
+        private void RusBingo(List<string> bingo)
         {
-            label1.Text = bingo[0];
-            label2.Text = bingo[1];
-            label3.Text = bingo[2];
-            label4.Text = bingo[3];
-            label5.Text = bingo[4];
-            label6.Text = bingo[5];
-            label7.Text = bingo[6];
-            label8.Text = bingo[7];
-            label9.Text = bingo[8];
-            label10.Text = bingo[9];
-            label11.Text = bingo[10];
-            label12.Text = bingo[11];
-            label13.Text = bingo[12];
-            label14.Text = bingo[13];
-            label15.Text = bingo[14];
-            label16.Text = bingo[15];
+            for (int i = 0; i < bingo.Count; i++)
+            {
+                bingoLabel[i].Text = bingo[i];
+            }
         }
-        private void EngBingo(string[] bingo)
+        private void EngBingo(List<string> bingo)
         {
-            label17.Text = bingo[0];
-            label18.Text = bingo[1];
-            label19.Text = bingo[2];
-            label20.Text = bingo[3];
-            label21.Text = bingo[4];
-            label22.Text = bingo[5];
-            label23.Text = bingo[6];
-            label24.Text = bingo[7];
-            label25.Text = bingo[8];
-            label26.Text = bingo[9];
-            label27.Text = bingo[10];
-            label28.Text = bingo[11];
-            label29.Text = bingo[12];
-            label30.Text = bingo[13];
-            label31.Text = bingo[14];
-            label32.Text = bingo[15];
+            for (int i = 0; i < bingo.Count; i++)
+            {
+                bingoLabel[i+16].Text = bingo[i];
+            }
+        }
+        private void ClearBingo()
+        {
+            foreach (Label label in bingoLabel)
+                label.Text = "";
         }
     }
 }

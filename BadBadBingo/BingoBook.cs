@@ -10,13 +10,13 @@ namespace BadBadBingo
     internal class BingoBook
     {
         List<BadThing> things;
-        int[] bingoCount;
+        BadThing[] bingo;
 
         public BingoBook(string[] ways)
         {
             things = new List<BadThing>();
             FormedList(ways);
-            bingoCount = new int[16];
+            bingo = new BadThing[16];
         }
         private void FormedList(string[] ways)
         { 
@@ -30,88 +30,99 @@ namespace BadBadBingo
         }
         public void GetBingoCount()
         {
+            Array.Clear(bingo, 0, 16);
             Random random = new Random();
             int i = 0;
             int num;
-            while (i < 16)
+            while (i < FreeCount())
             {
                 num = random.Next(things.Count);
-                if (things[num].GetChapter() == 0)
+                if ((things[num].GetChapter() == 0) & (!bingo.Contains(things[num])))
                 {
-                    bingoCount[i] = num;
+                    bingo[i] = things[num];
                     i++;
                 }
             }
+
         }
-        public string[] GetEngBingo()
+        private int FreeCount() 
         {
-            string[] eng = new string[16];
-            int num = 0;
-            foreach(int i in bingoCount)
+            int maxZero = GetFreeThings();
+            return Math.Min(16, maxZero);
+        }
+        private int GetFreeThings()
+        {
+            int count = 0;
+            foreach (BadThing thing in things) 
             {
-                eng[num] = things[i].GetEng();
-                num++;
+                if (thing.GetChapter() == 0)
+                    count++;
             }
+            return count;
+        }
+
+        public List<string> GetEngBingo()
+        {
+            List<string> eng = new List<string>();
+            for (int i = 0; i < FreeCount(); i++)
+                eng.Add(bingo[i].GetEng());
             return eng;
         }
-        public string[] GetEngBingo(int chapt)
+        public List<string> GetEngBingo(int chapt)
         {
-            string[] eng = new string[16];
-            int num = 0;
+            List<string> eng = new List<string>();
             foreach (BadThing thing in things)
             {
                 if (thing.GetChapter() == chapt)
-                {
-                    eng[num] = thing.GetEng();
-                    num++;
-                }
+                    eng.Add(thing.GetEng());
             }
             return eng;
         }
-        public string[] GetRusBingo()
+        public List<string> GetRusBingo()
         {
-            string[] rus = new string[16];
-            int num = 0;
-            foreach (int i in bingoCount)
-            {
-                rus[num] = things[i].GetRus();
-                num++;
-            }
+            List<string> rus = new List<string>();
+            for (int i = 0; i < FreeCount(); i++)
+                rus.Add(bingo[i].GetRus());
             return rus;
         }
-        public string[] GetRusBingo(int chapt)
+        public List<string> GetRusBingo(int chapt)
         {
-            string[] rus = new string[16];
-            int num = 0;
+            List<string> rus = new List<string>();
             foreach (BadThing thing in things)
             {
                 if (thing.GetChapter() == chapt)
-                {
-                    rus[num] = thing.GetRus();
-                    num++;
-                }
+                    rus.Add(thing.GetRus());
             }
             return rus;
         }
         public void SaveBingo(int chapter)
         {
-            foreach (int i in bingoCount)
+            int num = FreeCount();
+            for (int i = 0; i < num; i++)
             {
-                things[i].ChangeChapter(chapter);
+                for (int j = 0; j < things.Count; j++)
+                {
+                    if ((things[j].GetEng() == bingo[i].GetEng()) & (things[j].GetChapter() == 0))
+                    {
+                        things[j].ChangeChapter(chapter);
+                        break;
+                    }
+                }
             }
         }
         public void RecordFile() { }
         public string[] GetChaperList()
         {
-            string[] chapt = new string[things.Count];
+            List<string> chapt = new List<string>();
             for(int i = 0; i<things.Count;i++)
             {
-                chapt[i] = "Chapter "+things[i].GetChapter();
+                if (things[i].GetChapter()!=0)
+                    chapt.Add("Chapter "+things[i].GetChapter());
             }
             HashSet<string> list = new HashSet<string>(chapt);
-            List<string> term = list.ToList();
-            term.Sort();
-            return term.ToArray();
+            chapt = list.ToList();
+            chapt.Sort();
+            return chapt.ToArray();
         }
         public int[] GetChaperNumList()
         {
